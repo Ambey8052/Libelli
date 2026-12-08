@@ -13,8 +13,8 @@ const ICON_NAMES: Record<string, string> = {
   instagram: 'Instagram', facebook: 'Facebook', meta: 'Meta', 'google-ads': 'Google Ads', youtube: 'YouTube',
   whatsapp: 'WhatsApp', linkedin: 'LinkedIn', upwork: 'Upwork', fiverr: 'Fiverr',
 }
-export function BrandIcon({ name, h = 24, className = '' }: { name: string; h?: number; className?: string }) {
-  return <img src={`./icons/${name}.svg`} alt={ICON_NAMES[name] ?? name} height={h} style={{ height: h, width: 'auto' }} className={className} />
+export function BrandIcon({ name, h = 24, className = '', alt }: { name: string; h?: number; className?: string; alt?: string }) {
+  return <img src={`./icons/${name}.svg`} alt={alt ?? ICON_NAMES[name] ?? name} height={h} style={{ height: h, width: 'auto' }} className={className} />
 }
 
 /** Counts to `value` once it scrolls into view (or whenever value changes after that). */

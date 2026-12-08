@@ -30,9 +30,9 @@ export function Footer() {
         <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <img src="./wordmark-white.png" alt="Libelli" width={100} height={28} className="h-7 w-auto" />
-            <p className="mt-4 max-w-xs">Social media, ads, websites and video for small businesses in India and abroad.</p>
+            <p className="mt-4 max-w-xs">Social media, ads, websites and video for small businesses in India and abroad, and management for the creators they work with.</p>
           </div>
-          <FootCol title="Services" links={[['All services', '#services'], ['Ad budgets', '#budget'], ['How it works', '#process']]} />
+          <FootCol title="Services" links={[['All services', '#services'], ['Creator management', '#creators'], ['Ad budgets', '#budget'], ['How it works', '#process']]} />
           <FootCol title="Pricing" links={[['India packages', '#pricing'], ['US, UK and Europe', '#international'], ['Questions', '#faq']]} />
           <FootCol title="Contact" links={[['Email us', `mailto:${CONTACT.email}`], ...socials]} />
         </div>

@@ -35,7 +35,7 @@ export function Hero() {
             {waLink ? <a href={waLink} className="btn btn-wa"><WhatsAppGlyph /> Chat on WhatsApp</a> : <a href="#pricing" className="btn btn-ghost">See the packages</a>}
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="mt-10">
-            <p className="label text-muted" id="niche-label">Pick your business, watch the phone</p>
+            <p className="label text-muted" id="niche-label">Pick a business or a creator, watch the phone</p>
             <div role="tablist" aria-labelledby="niche-label" className="no-scrollbar -mx-5 mt-3 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
               {niches.map((x, k) => (
                 <button key={x.key} role="tab" aria-selected={k === i} aria-controls="hero-phone" onClick={() => setI(k)}

@@ -1,7 +1,7 @@
 // Small 3D scenes for the service and pricing cards. They all draw into ONE shared canvas
 // (drei <View>), so nine cards cost one WebGL context.
 import { useRef } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { View, Float, RoundedBox, PerspectiveCamera } from '@react-three/drei'
 import * as THREE from 'three'
 import { Heart as SharedHeart } from './Heart'
@@ -22,7 +22,15 @@ export function CardsCanvas() {
   )
 }
 
-function Stage({ children, z = 5, hot }: { children: React.ReactNode; z?: number; hot?: boolean }) {
+const TAN = Math.tan(THREE.MathUtils.degToRad(35 / 2))
+/** camera at z, pulled back when the card is too narrow to show `fit` world units across */
+function Cam({ z, fit }: { z: number; fit?: number }) {
+  const { width, height } = useThree(s => s.size)
+  const need = fit && width && height ? fit / (2 * TAN * (width / height)) : 0
+  return <PerspectiveCamera makeDefault position={[0, 0, Math.max(z, need)]} fov={35} />
+}
+
+function Stage({ children, z = 5, fit, hot }: { children: React.ReactNode; z?: number; fit?: number; hot?: boolean }) {
   const g = useRef<THREE.Group>(null)
   useFrame((_, dt) => {
     if (!g.current || reduced()) return
@@ -34,7 +42,7 @@ function Stage({ children, z = 5, hot }: { children: React.ReactNode; z?: number
   })
   return (
     <>
-      <PerspectiveCamera makeDefault position={[0, 0, z]} fov={35} />
+      <Cam z={z} fit={fit} />
       <ambientLight intensity={0.8} />
       <hemisphereLight args={['#ffffff', '#ffb3bd', 0.6]} />
       <directionalLight position={[3, 5, 4]} intensity={1.8} />
@@ -230,14 +238,58 @@ function Robot() {
   )
 }
 
+
+/* creator management: a ring light around a phone on a tripod, hearts rising from the live post */
+function Creator() {
+  const ring = useRef<THREE.MeshStandardMaterial>(null)
+  const hearts = useRef<THREE.Group>(null)
+  const rec = useRef<THREE.MeshStandardMaterial>(null)
+  useFrame(({ clock }) => {
+    if (reduced()) return
+    const t = clock.getElapsedTime()
+    if (ring.current) ring.current.emissiveIntensity = 1.1 + Math.sin(t * 2) * 0.25
+    if (rec.current) rec.current.emissiveIntensity = Math.sin(t * 6) > 0 ? 1.4 : 0.1
+    hearts.current?.children.forEach((c, i) => {
+      const k = (t * 0.45 + i / 4) % 1
+      c.position.set(1.15 + Math.sin(k * 7 + i) * 0.18, -0.2 + k * 2.1, 0.2)
+      c.scale.setScalar(Math.sin(k * Math.PI) * 0.8)
+    })
+  })
+  return (
+    <group position={[-0.15, 0.1, 0]}>
+      {/* ring light */}
+      <mesh rotation={[0, 0, 0]}>
+        <torusGeometry args={[1.25, 0.09, 20, 80]} />
+        <meshStandardMaterial ref={ring} color="#FFF4E0" emissive="#FFE2B0" emissiveIntensity={1.1} roughness={0.3} />
+      </mesh>
+      {/* phone in the middle, recording */}
+      <group scale={0.62} rotation={[0, 0.15, 0]}>
+        <RoundedBox args={[1.1, 2.1, 0.14]} radius={0.12} smoothness={5}><M c={INK} /></RoundedBox>
+        <RoundedBox args={[0.96, 1.9, 0.02]} radius={0.06} position={[0, 0, 0.075]}><M c={PINK} r={0.5} /></RoundedBox>
+        <mesh position={[0, 0.25, 0.1]}><sphereGeometry args={[0.28, 24, 24]} /><M c={SKIN} /></mesh>
+        <mesh position={[0, -0.35, 0.1]}><capsuleGeometry args={[0.24, 0.3, 8, 16]} /><M c={RED} /></mesh>
+        <mesh position={[0.32, 0.78, 0.1]}><sphereGeometry args={[0.07, 16, 16]} /><meshStandardMaterial ref={rec} color={RED} emissive={RED} emissiveIntensity={1} /></mesh>
+      </group>
+      {/* tripod */}
+      <mesh position={[0, -1.05, 0]}><cylinderGeometry args={[0.035, 0.035, 0.9, 10]} /><M c={INK} /></mesh>
+      {[0, 1, 2].map(i => {
+        const a = (i / 3) * Math.PI * 2
+        // tops meet under the pole, feet splay out
+        return <mesh key={i} position={[Math.cos(a) * 0.19, -1.8, Math.sin(a) * 0.19]} rotation={[-Math.sin(a) * 0.4, 0, Math.cos(a) * 0.4]}><cylinderGeometry args={[0.03, 0.03, 0.75, 8]} /><M c={INK} /></mesh>
+      })}
+      <group ref={hearts}>{[0, 1, 2, 3].map(i => <Heart key={i} />)}</group>
+    </group>
+  )
+}
+
 const SERVICE_SCENES: Record<string, () => React.JSX.Element> = {
-  'svc-social': Social, 'svc-ads': Ads, 'svc-brand': Brand, 'svc-web': Web, 'svc-video': Video, 'svc-ai': Robot,
+  'svc-social': Social, 'svc-ads': Ads, 'svc-brand': Brand, 'svc-web': Web, 'svc-video': Video, 'svc-ai': Robot, 'svc-creator': Creator,
 }
 export function ServiceView({ art, hot }: { art: string; hot: boolean }) {
   const Scene = SERVICE_SCENES[art]
   return (
     <View className="absolute inset-0">
-      <Stage hot={hot} z={art === 'svc-ai' ? 4.3 : 5}><Scene /></Stage>
+      <Stage hot={hot} z={art === 'svc-ai' ? 4.3 : art === 'svc-creator' ? 4.8 : 5} fit={art === 'svc-creator' ? 3.5 : undefined}><Scene /></Stage>
     </View>
   )
 }
@@ -314,6 +366,95 @@ export function PlanView({ index, hot }: { index: number; hot: boolean }) {
   return (
     <View className="absolute inset-0">
       <Stage hot={hot} z={index === 2 ? 4.4 : 3.9}><Scene /></Stage>
+    </View>
+  )
+}
+
+/* ---------- live events: one object per event ---------- */
+function Trophy() {
+  return (
+    <Spin speed={0.7}>
+      <group position={[0, -0.1, 0]}>
+        <mesh position={[0, 0.45, 0]}><cylinderGeometry args={[0.55, 0.28, 0.8, 40, 1, true]} /><meshStandardMaterial color="#F5B800" metalness={0.6} roughness={0.25} side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, 0.05, 0]}><sphereGeometry args={[0.28, 24, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /><meshStandardMaterial color="#F5B800" metalness={0.6} roughness={0.25} /></mesh>
+        {[-1, 1].map(d => <mesh key={d} position={[d * 0.58, 0.5, 0]} rotation={[0, 0, d * 0.2]}><torusGeometry args={[0.2, 0.05, 12, 24, Math.PI * 1.2]} /><meshStandardMaterial color="#F5B800" metalness={0.6} roughness={0.25} /></mesh>)}
+        <mesh position={[0, -0.35, 0]}><cylinderGeometry args={[0.08, 0.08, 0.5, 12]} /><meshStandardMaterial color="#F5B800" metalness={0.6} roughness={0.25} /></mesh>
+        <RoundedBox args={[0.8, 0.22, 0.5]} radius={0.05} position={[0, -0.7, 0]}><M c={INK} /></RoundedBox>
+        <RoundedBox args={[0.3, 0.1, 0.02]} radius={0.02} position={[0, -0.7, 0.26]}><M c={RED} /></RoundedBox>
+      </group>
+    </Spin>
+  )
+}
+function Shop() {
+  const sign = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => { if (sign.current && !reduced()) sign.current.rotation.z = Math.sin(clock.getElapsedTime() * 2.2) * 0.12 })
+  return (
+    <group rotation={[0.1, -0.4, 0]}>
+      <RoundedBox args={[1.6, 1.1, 1]} radius={0.06} position={[0, -0.35, 0]}><M c={WHITE} /></RoundedBox>
+      {[-0.6, -0.2, 0.2, 0.6].map((x, i) => <RoundedBox key={x} args={[0.4, 0.14, 1.15]} radius={0.05} position={[x, 0.32, 0.08]} rotation={[0.25, 0, 0]}><M c={i % 2 ? WHITE : RED} /></RoundedBox>)}
+      <RoundedBox args={[0.45, 0.7, 0.04]} radius={0.04} position={[0.35, -0.55, 0.51]}><M c={INK} /></RoundedBox>
+      <RoundedBox args={[0.5, 0.4, 0.04]} radius={0.04} position={[-0.35, -0.4, 0.51]}><M c={PINK} /></RoundedBox>
+      <group ref={sign} position={[-0.95, 0.15, 0.4]}>
+        <mesh position={[0, -0.3, 0]}><sphereGeometry args={[0.22, 24, 24]} /><M c="#25D366" /></mesh>
+        <Heart position={[0, -0.3, 0.2]} scale={0.45} />
+      </group>
+    </group>
+  )
+}
+function StudioMic() {
+  const waves = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (reduced()) return
+    const t = clock.getElapsedTime()
+    waves.current?.children.forEach((c, i) => { const k = (t * 0.8 + i / 3) % 1; c.scale.setScalar(0.6 + k * 0.9); ((c as THREE.Mesh).material as THREE.MeshStandardMaterial).opacity = 1 - k })
+  })
+  return (
+    <group rotation={[0, -0.3, -0.15]}>
+      <mesh position={[0, 0.45, 0]}><capsuleGeometry args={[0.32, 0.45, 12, 24]} /><M c={INK} r={0.55} /></mesh>
+      {[-0.1, 0.1, 0.3].map(y => <mesh key={y} position={[0, 0.45 + y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.33, 0.02, 8, 32]} /><M c="#8a8486" /></mesh>)}
+      <mesh position={[0, -0.05, 0]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.42, 0.04, 10, 32, Math.PI]} /><M c={RED} /></mesh>
+      <mesh position={[0, -0.6, 0]}><cylinderGeometry args={[0.05, 0.05, 0.75, 12]} /><M c={INK} /></mesh>
+      <mesh position={[0, -1, 0]}><cylinderGeometry args={[0.45, 0.5, 0.1, 32]} /><M c={INK} /></mesh>
+      <group ref={waves} position={[0, 0.45, 0]}>
+        {[0, 1, 2].map(i => <mesh key={i} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.75, 0.025, 8, 48, Math.PI * 0.6]} /><meshStandardMaterial color={RED} transparent opacity={0.8} /></mesh>)}
+      </group>
+    </group>
+  )
+}
+function Dub() {
+  const bars = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (reduced()) return
+    const t = clock.getElapsedTime()
+    bars.current?.children.forEach((c, i) => { c.scale.y = 0.4 + Math.abs(Math.sin(t * 6 + i * 0.9)) * 1.1 })
+  })
+  return (
+    <>
+      <Float speed={reduced() ? 0 : 2} floatIntensity={0.6}>
+        <group position={[-0.55, 0.45, 0]} rotation={[0, 0.3, 0]}>
+          <RoundedBox args={[1.2, 0.75, 0.25]} radius={0.2}><M c={RED} /></RoundedBox>
+          <mesh position={[0.3, -0.45, 0]} rotation={[0, 0, -0.5]}><coneGeometry args={[0.13, 0.28, 3]} /><M c={RED} /></mesh>
+          <group ref={bars} position={[0, 0, 0.14]}>
+            {[-0.36, -0.18, 0, 0.18, 0.36].map(x => <RoundedBox key={x} args={[0.08, 0.32, 0.04]} radius={0.03} position={[x, 0, 0]}><M c={WHITE} /></RoundedBox>)}
+          </group>
+        </group>
+      </Float>
+      <Float speed={reduced() ? 0 : 2.6} floatIntensity={0.7}>
+        <group position={[0.6, -0.45, 0.2]} rotation={[0, -0.3, 0]}>
+          <RoundedBox args={[1.05, 0.65, 0.25]} radius={0.2}><M c={WHITE} /></RoundedBox>
+          <mesh position={[-0.28, -0.4, 0]} rotation={[0, 0, 0.5]}><coneGeometry args={[0.12, 0.26, 3]} /><M c={WHITE} /></mesh>
+          {[-0.24, 0, 0.24].map(x => <mesh key={x} position={[x, 0, 0.14]}><sphereGeometry args={[0.07, 16, 16]} /><M c={INK} /></mesh>)}
+        </group>
+      </Float>
+    </>
+  )
+}
+const EVENT_SCENES = { trophy: Trophy, shop: Shop, studio: StudioMic, dub: Dub }
+export function EventView({ icon, hot }: { icon: keyof typeof EVENT_SCENES; hot: boolean }) {
+  const Scene = EVENT_SCENES[icon]
+  return (
+    <View className="absolute inset-0">
+      <Stage hot={hot} z={icon === 'shop' ? 6.2 : 5.8}><Scene /></Stage>
     </View>
   )
 }

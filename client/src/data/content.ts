@@ -1,4 +1,4 @@
-import type { Content, FaqItem, JobItem, Niche, PlanItem, ServiceItem, StepItem } from '@/types'
+import type { Content, CreatorService, FaqItem, JobItem, LiveEvent, Niche, PlanItem, ServiceItem, StepItem } from '@/types'
 
 // All copy comes from the client brief and the existing Libelli page. Nothing invented.
 // CONTACT: fill these in when the client sends them. Empty values hide their buttons.
@@ -56,6 +56,13 @@ export const NICHES: Niche[] = [
     message: 'Table for 4 tonight at 8?', result: 'Table booking',
     line: 'Menu reels, offers for slow weekdays and your hours kept right on Google.',
   },
+  {
+    key: 'creator', chip: 'Creator', title: 'Creators and influencers', photo: 'creator-ring-light',
+    alt: 'A creator laughs and waves at her phone on a tripod, framed by a glowing ring light',
+    handle: 'your.channel', caption: 'New video: five morning habits that fixed my skin. Full routine on YouTube',
+    message: 'Hi, we are a skincare brand. Can we send you a paid brief?', result: 'Brand deal offer',
+    line: 'Brand deals, Reels cut from your long videos, and your GST and contracts handled.',
+  },
 ]
 
 export const SERVICES: ServiceItem[] = [
@@ -65,6 +72,38 @@ export const SERVICES: ServiceItem[] = [
   { title: 'Websites and landing pages', text: 'Sites with lead forms, WhatsApp chat and upkeep after launch.', art: 'svc-web', icons: ['whatsapp'] },
   { title: 'Video and content', text: 'Reels, product videos and editing of footage you already have.', art: 'svc-video', icons: [] },
   { title: 'AI automation', text: 'Chatbots that answer and follow up new enquiries for you.', art: 'svc-ai', icons: [] },
+  {
+    title: 'Creator management', badge: 'For creators', featured: true, art: 'svc-creator',
+    text: 'For influencers with 10k to 100k followers. We pitch brands, close the deals, cut your long videos into Reels and file your GST, so your days go to filming.',
+    icons: ['instagram', 'youtube'],
+  },
+]
+
+// Creator management: what Libelli does for creators, and how each part is paid for
+export const CREATOR_SERVICES: CreatorService[] = [
+  { key: 'deals', title: 'Brand deal closing', text: 'We pitch brands for you, agree the fee and follow up until the money lands.', model: 'Commission', icon: 'handshake' },
+  { key: 'local', title: 'Paid local shoutouts', text: 'Cafes, salons and clinics near you that pay cash for a post, in place of free products.', model: 'Commission', icon: 'store' },
+  { key: 'products', title: 'Digital products', text: 'We build your e-book, template or paid community, with the payment page.', model: 'Revenue split 50/50', icon: 'package' },
+  { key: 'repurpose', title: 'Reels, Shorts and dubbing', text: 'One long video cut into vertical clips with captions, and dubbed into Hindi, Tamil or Spanish.', model: 'One monthly fee', icon: 'scissors' },
+  { key: 'studio', title: 'Studios and gear by the hour', text: 'Soundproofed set corners for a podcast desk, a living room or a product table, plus lenses, props and outfits.', model: 'By the hour', icon: 'mic' },
+  { key: 'tax', title: 'Tax and contract desk', text: 'Our partner chartered accountant files GST and TDS, plans advance tax and reads every contract before you sign.', model: 'Monthly package', icon: 'file' },
+]
+
+// contests and offers for creators: placeholders, names and prices still to be confirmed
+export const EVENTS: LiveEvent[] = [
+  { slug: 'reel-rush', kind: 'Contest', title: 'Reel Rush', benefit: 'The best 30-second Reel wins a free month of Reel and Shorts editing.', price: 499, priceNote: 'entry', icon: 'trophy' },
+  { slug: 'local-shoutout-week', kind: 'Collab event', title: 'Local Shoutout Week', benefit: 'Meet cafes, salons and clinics that pay cash for posts. No commission on your first deal.', price: 0, priceNote: 'to join', icon: 'shop' },
+  { slug: 'studio-3-for-2', kind: 'Promotion', title: 'Studio 3-for-2', benefit: 'Book three hours in a soundproofed set corner and pay for two.', price: 1499, priceNote: '3 hours', icon: 'studio' },
+  { slug: 'dub-it-challenge', kind: 'Promotion', title: 'Dub It Challenge', benefit: 'Your first video dubbed into Hindi or Tamil at a launch price.', price: 899, priceNote: 'first video', icon: 'dub' },
+]
+
+export const REPURPOSE_OUTPUTS = [
+  { label: 'Instagram Reels', icon: 'instagram' },
+  { label: 'YouTube Shorts', icon: 'youtube' },
+  { label: 'Facebook', icon: 'facebook' },
+  { label: 'LinkedIn', icon: 'linkedin' },
+  { label: 'Hindi dub', icon: 'dub' },
+  { label: 'Tamil dub', icon: 'dub' },
 ]
 
 export const STEPS: StepItem[] = [
@@ -107,6 +146,9 @@ export const FAQ: FaqItem[] = [
   { q: 'Do you work outside India?', a: 'Yes. We take clients in the US, the UK and elsewhere, billed in US dollars, directly or through Upwork, Fiverr and LinkedIn.' },
   { q: 'Can I buy one job instead of a plan?', a: 'Yes. 10 posts start at ₹3,000, a landing page at ₹5,000 and a business website at ₹12,000.' },
   { q: 'Which businesses do you take on?', a: 'Mostly clinics, property agents, salons, coaching institutes, fashion and D2C brands, and restaurants.' },
+  { q: 'Which creators do you manage?', a: 'Creators with 10k to 100k followers who earn from their page but have no manager, editor or accountant yet.' },
+  { q: 'What do creator services cost?', a: 'A commission on each brand deal we close, a monthly fee for editing and the tax desk, and a 50/50 split on digital products.' },
+  { q: 'Can my business get posts from local creators?', a: 'Yes. Cafes, salons and clinics can pay local creators we manage for a post. Choose "Paid posts from local creators" as the package when you book.' },
 ]
 
 export const CREDITS = [
@@ -121,4 +163,4 @@ export const CREDITS = [
 export const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN')
 
 /** the copy bundled with the client: shown before the API answers, and if it is down */
-export const FALLBACK: Content = { services: SERVICES, plans: PLANS, jobs: JOBS, faqs: FAQ, niches: NICHES }
+export const FALLBACK: Content = { services: SERVICES, plans: PLANS, jobs: JOBS, faqs: FAQ, niches: NICHES, creatorServices: CREATOR_SERVICES, events: EVENTS }

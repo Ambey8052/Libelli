@@ -5,7 +5,7 @@ import type { Content } from '@/types'
 
 const Ctx = createContext<Content>(FALLBACK)
 
-/** Loads services, plans, jobs, FAQs and niches from the API; the bundled copy shows until then (and if the API is down). */
+/** Loads services, plans, jobs, FAQs, niches, creator services and live events from the API; the bundled copy shows until then (and if the API is down). */
 export function ContentProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<Content>(FALLBACK)
   useEffect(() => {
@@ -17,6 +17,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         jobs: c.jobs?.length ? c.jobs : FALLBACK.jobs,
         faqs: c.faqs?.length ? c.faqs : FALLBACK.faqs,
         niches: c.niches?.length ? c.niches : FALLBACK.niches,
+        creatorServices: c.creatorServices?.length ? c.creatorServices : FALLBACK.creatorServices,
+        events: c.events?.length ? c.events : FALLBACK.events,
       }))
       .catch(() => { /* keep the bundled copy */ })
     return () => ac.abort()

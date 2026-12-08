@@ -8,6 +8,7 @@ export const BrandScene = lazy(() => import('./Scene3D').then(m => ({ default: m
 export const CardsCanvas = lazy(() => import('./Cards3D').then(m => ({ default: m.CardsCanvas })))
 export const ServiceView = lazy(() => import('./Cards3D').then(m => ({ default: m.ServiceView })))
 export const PlanView = lazy(() => import('./Cards3D').then(m => ({ default: m.PlanView })))
+export const EventView = lazy(() => import('./Cards3D').then(m => ({ default: m.EventView })))
 
 /** mounts a 3D canvas only while it is near the screen */
 export function Lazy3D({ children, className }: { children: ReactNode; className?: string }) {

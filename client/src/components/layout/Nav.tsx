@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { Arrow } from '@/components/common/ui'
 import clsx from 'clsx'
 
-const LINKS = [['Services', '#services'], ['Ad budget', '#budget'], ['Industries', '#industries'], ['Pricing', '#pricing'], ['FAQ', '#faq']]
+const LINKS = [['Services', '#services'], ['Creators', '#creators'], ['Ad budget', '#budget'], ['Industries', '#industries'], ['Pricing', '#pricing'], ['FAQ', '#faq']]
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
