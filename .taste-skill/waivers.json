@@ -1,3 +1,0 @@
-[
-  {"check": "copy-headings", "target": "article.card.card--open:nth-of-type(1) > h3", "reason": "Card headings name the client's customer groups (dental clinics, real estate agents, salons...) and the package names from the brief; these are concrete nouns, not brand lines."}
-]

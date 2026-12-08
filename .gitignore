@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# builds
+client/dist/
+
+# secrets: copy server/.env.example to server/.env
+.env
+.env.*
+!.env.example
+
+# logs and local tool output
+*.log
+.taste-skill/
+.playwright-cli/
+shots/
+
+# editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

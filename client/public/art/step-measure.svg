@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="19"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1c1012" stroke-width="1.3" opacity=".5"/></pattern>
+<pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1c1012" opacity=".35"/></pattern>
+</defs>
+<rect width="640" height="560" fill="#fbe9e4"/>
+<g filter="url(#r)" stroke="#1c1012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+
+  <rect x="120" y="80" width="300" height="400" rx="12" fill="#fffaf8"/><rect x="210" y="64" width="120" height="36" rx="8" fill="#e4001e"/>
+  <rect x="158" y="320" width="30" height="60" fill="url(#h)"/><rect x="158" y="320" width="30" height="60"/><rect x="206" y="278" width="30" height="102" fill="url(#h)"/><rect x="206" y="278" width="30" height="102"/><rect x="254" y="236" width="30" height="144" fill="url(#h)"/><rect x="254" y="236" width="30" height="144"/><rect x="302" y="194" width="30" height="186" fill="url(#h)"/><rect x="302" y="194" width="30" height="186"/><rect x="350" y="152" width="30" height="228" fill="#e4001e"/><rect x="350" y="152" width="30" height="228"/>
+  <path d="M150 390 h240"/><path d="M160 300 L220 260 L270 270 L380 150" stroke="#e4001e" stroke-width="5"/>
+  <path d="M150 420 h160 M150 444 h110" stroke-width="2.5"/>
+  <circle cx="470" cy="300" r="70" fill="#fffaf8" fill-opacity=".6"/><circle cx="470" cy="300" r="70"/><path d="M520 350 L590 420" stroke-width="12"/>
+  <text x="470" y="312" font-family="'Segoe Print','Bradley Hand','Comic Sans MS',cursive" font-size="24" fill="#1c1012" stroke="none" text-anchor="middle">+ leads</text>
+  <path transform="translate(520 140) scale(1)" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z" fill="#e4001e"/>
+
+</g>
+</svg>

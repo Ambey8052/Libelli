@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="18"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1c1012" stroke-width="1.3" opacity=".5"/></pattern>
+<pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1c1012" opacity=".35"/></pattern>
+</defs>
+<rect width="640" height="560" fill="#fbe9e4"/>
+<g filter="url(#r)" stroke="#1c1012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+
+  <rect x="80" y="110" width="200" height="340" rx="28" fill="#fffaf8"/><rect x="98" y="140" width="164" height="270" rx="12" fill="url(#d)"/><rect x="98" y="140" width="164" height="270" rx="12"/>
+  <polygon points="160,240 160,310 214,275" fill="#e4001e"/>
+  <g transform="translate(400 330) scale(1 1)">
+  <path d="M-34 120 Q-38 40 -26 22 Q0 10 26 22 Q38 40 34 120 Z" fill="#e4001e"/>
+  <path d="M-28 30 Q-10 55 8 52"/><path d="M28 30 Q20 55 8 52"/>
+  <circle cx="0" cy="-14" r="30" fill="#fffaf8"/>
+  <path d="M-30 -20 Q-28 -50 0 -46 Q28 -50 30 -20 Q18 -34 -2 -30 Q-20 -34 -30 -20 Z" fill="#1c1012"/>
+  <circle cx="-10" cy="-10" r="2.6" fill="#1c1012" stroke="none"/><circle cx="10" cy="-10" r="2.6" fill="#1c1012" stroke="none"/>
+  <path d="M-10 2 Q0 11 10 2"/>
+  </g>
+  <rect x="380" y="360" width="56" height="40" rx="6" fill="#1c1012"/><circle cx="408" cy="380" r="10" fill="#fffaf8"/>
+  <path d="M360 310 q-50 -40 -70 -10" stroke-dasharray="2 9"/>
+  <path d="M500 180 L560 120 l18 18 L518 198 l-24 6 Z" fill="#fffaf8"/><path d="M500 150 q20 -40 60 -60" stroke-width="2"/>
+  <path transform="translate(540 250) scale(1)" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z" fill="#e4001e"/> <path transform="translate(320 120) scale(0.8)" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z" fill="#e4001e"/> <path transform="translate(300 210) scale(1.2)" d="M0 8 C-14 -4 -10 -16 0 -10 C10 -16 14 -4 0 8 Z" fill="#e4001e"/>
+
+</g>
+</svg>

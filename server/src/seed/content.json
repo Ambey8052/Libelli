@@ -1,0 +1,213 @@
+{
+  "services": [
+    {
+      "title": "Social media management",
+      "text": "12 to 20 posts a month, reels, captions, a content calendar and replies.",
+      "art": "svc-social",
+      "icons": [
+        "instagram",
+        "facebook"
+      ]
+    },
+    {
+      "title": "Paid advertising",
+      "text": "Lead, search and retargeting campaigns on Meta, Google and YouTube.",
+      "art": "svc-ads",
+      "icons": [
+        "meta",
+        "google-ads",
+        "youtube"
+      ]
+    },
+    {
+      "title": "Branding and design",
+      "text": "Logo, identity, banners, brochures, posters and sales decks.",
+      "art": "svc-brand",
+      "icons": []
+    },
+    {
+      "title": "Websites and landing pages",
+      "text": "Sites with lead forms, WhatsApp chat and upkeep after launch.",
+      "art": "svc-web",
+      "icons": [
+        "whatsapp"
+      ]
+    },
+    {
+      "title": "Video and content",
+      "text": "Reels, product videos and editing of footage you already have.",
+      "art": "svc-video",
+      "icons": []
+    },
+    {
+      "title": "AI automation",
+      "text": "Chatbots that answer and follow up new enquiries for you.",
+      "art": "svc-ai",
+      "icons": []
+    }
+  ],
+  "plans": [
+    {
+      "name": "Social Media Starter",
+      "for": "For a business starting out on Instagram",
+      "price": 5999,
+      "art": "plan-starter",
+      "items": [
+        "12 social media creatives",
+        "Captions and hashtags",
+        "Monthly content calendar",
+        "Basic performance report"
+      ]
+    },
+    {
+      "name": "Business Growth",
+      "for": "For businesses that want enquiries",
+      "price": 11999,
+      "art": "plan-growth",
+      "featured": true,
+      "items": [
+        "12 social media posts",
+        "4 short-form reels",
+        "Social media management",
+        "Lead generation strategy",
+        "Monthly performance report"
+      ]
+    },
+    {
+      "name": "Digital Growth Pro",
+      "for": "For businesses ready to run ads every month",
+      "price": 19999,
+      "art": "plan-pro",
+      "items": [
+        "Social media management",
+        "8 reels",
+        "A landing page",
+        "Meta Ads management",
+        "Lead tracking",
+        "Monthly optimisation"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "10 social media posts",
+      "price": 3000,
+      "unit": ""
+    },
+    {
+      "name": "Landing page",
+      "price": 5000,
+      "unit": ""
+    },
+    {
+      "name": "Business website",
+      "price": 12000,
+      "unit": ""
+    },
+    {
+      "name": "Lead generation",
+      "price": 10000,
+      "unit": "a month"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Who pays for the ads?",
+      "a": "You do, straight to Meta or Google from your own ad account. Our fee covers planning, setup and running the campaigns."
+    },
+    {
+      "q": "What exactly does a plan include?",
+      "a": "The package lists the work. Revisions, who posts, the ad scope and working hours are agreed in writing before we start."
+    },
+    {
+      "q": "Are taxes included?",
+      "a": "No. Prices leave out GST, ad spend and outside production costs such as models or locations."
+    },
+    {
+      "q": "Do you work outside India?",
+      "a": "Yes. We take clients in the US, the UK and elsewhere, billed in US dollars, directly or through Upwork, Fiverr and LinkedIn."
+    },
+    {
+      "q": "Can I buy one job instead of a plan?",
+      "a": "Yes. 10 posts start at ₹3,000, a landing page at ₹5,000 and a business website at ₹12,000."
+    },
+    {
+      "q": "Which businesses do you take on?",
+      "a": "Mostly clinics, property agents, salons, coaching institutes, fashion and D2C brands, and restaurants."
+    }
+  ],
+  "niches": [
+    {
+      "key": "dental",
+      "chip": "Dental",
+      "title": "Dental clinics and healthcare",
+      "photo": "f133426064",
+      "alt": "A dental chair with its lamp and monitor in a clean clinic room",
+      "handle": "your.clinic",
+      "caption": "Painless root canal in one visit? Here is how it works 🦷",
+      "message": "Can I book a check-up for Tuesday?",
+      "result": "Appointment request",
+      "line": "Reels that explain a treatment and ads that fill the appointment book."
+    },
+    {
+      "key": "realestate",
+      "chip": "Real estate",
+      "title": "Real estate agents",
+      "photo": "f189521339",
+      "alt": "A single-storey house with a red tiled roof and a trimmed front garden",
+      "handle": "your.realty",
+      "caption": "Walk through this 3BHK with a garden, 10 minutes from the metro",
+      "message": "Is this one still available? Can I visit Sunday?",
+      "result": "Site visit lead",
+      "line": "Listing videos and lead ads aimed at buyers in your area."
+    },
+    {
+      "key": "salon",
+      "chip": "Salon",
+      "title": "Salons and beauty studios",
+      "photo": "f152759009",
+      "alt": "A bright hair salon with leather styling chairs on a wooden floor",
+      "handle": "your.salon",
+      "caption": "Before and after: balayage for the wedding season ✨",
+      "message": "Any slot on Saturday for hair colour?",
+      "result": "Booking request",
+      "line": "Before-and-after posts with a booking link on every reel."
+    },
+    {
+      "key": "coaching",
+      "chip": "Coaching",
+      "title": "Coaching institutes",
+      "photo": "f195826256",
+      "alt": "Rows of wooden desks under ceiling fans in a coaching classroom",
+      "handle": "your.academy",
+      "caption": "New batch starts on the 1st. Free demo class this Sunday",
+      "message": "What are the fees for the evening batch?",
+      "result": "Admission enquiry",
+      "line": "Admission campaigns timed to the start of each new batch."
+    },
+    {
+      "key": "fashion",
+      "chip": "Fashion",
+      "title": "Fashion and D2C brands",
+      "photo": "f35193947",
+      "alt": "Dresses and tops on wooden hangers along a clothes rail",
+      "handle": "your.label",
+      "caption": "The summer drop is live. Cotton, breathable, sizes XS to XXL",
+      "message": "Do you have the red one in M?",
+      "result": "Order enquiry",
+      "line": "Catalogue ads and retargeting for people who left a full cart."
+    },
+    {
+      "key": "restaurant",
+      "chip": "Restaurant",
+      "title": "Restaurants and cafes",
+      "photo": "f91032253",
+      "alt": "A cafe dining room with small tables, framed pictures and a chandelier",
+      "handle": "your.cafe",
+      "caption": "Weekday lunch thali, ₹249 till 3 pm. Tag who you are bringing",
+      "message": "Table for 4 tonight at 8?",
+      "result": "Table booking",
+      "line": "Menu reels, offers for slow weekdays and your hours kept right on Google."
+    }
+  ]
+}

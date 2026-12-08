@@ -1,0 +1,16 @@
+{
+  "name": "libelli",
+  "private": true,
+  "description": "Libelli agency website: React + Vite + Tailwind client, Express + MongoDB API (MERN, MVC)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix client install && npm --prefix server install",
+    "dev": "concurrently -n api,web -c red,blue \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "cross-env NODE_ENV=production npm --prefix server start",
+    "seed": "npm --prefix server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0"
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="22"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1c1012" stroke-width="1.3" opacity=".5"/></pattern>
+<pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1c1012" opacity=".35"/></pattern>
+</defs>
+<rect width="480" height="220" fill="none"/>
+<g filter="url(#r)" stroke="#1c1012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="190" y="30" width="100" height="170" rx="16" fill="#fffaf8"/><rect x="204" y="56" width="72" height="72" rx="6" fill="#e4001e"/><path d="M206 146 h60 M206 162 h40" stroke-width="2.5"/><path transform="translate(320 70) scale(1.1)" d="M0 8 C-14 -4 -10 -16 0 -10 C10 -16 14 -4 0 8 Z" fill="#e4001e"/><path transform="translate(150 80) scale(0.8)" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z" fill="#e4001e"/>
+</g>
+</svg>
