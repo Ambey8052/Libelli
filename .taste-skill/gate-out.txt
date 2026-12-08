@@ -1,0 +1,13 @@
+gate: checking index.html (service); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 2 FAIL open
+  FAIL section-gaps     section#pricing / section#international  [1440]
+       63px between these sections, -74% against the median 246px
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL section-height   section#pricing "Monthly packagesAd spend, taxes and outs"  [1440]
+       the section's content does not fit it: its content is 50px taller than the section (scrollHeight 950, clientHeight 900); its lowest content ends 914px below its top, past 828px (the section less 72px of bottom padding); 
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  WAIVED copy-headings div.group > div.grid > article.card.card--open:nth-of-type(1) > h3 "Dental clini: Card headings name the client's customer groups (dental clinics, real estate agents, salons...) and the package names from the brief; these are concrete nouns, not brand lines.
+  41 WARN (not blocking), first: scroll-reveal section#approach > div.wrap > p.mo-wh__t; scroll-reveal section#process "How a month with Libell; pinned section#process > div.wrap.mo-pc__grid "; cta section#process "How a month with Libell; copy-actions header.nav > div.wrap.nav__bar > div.nav
+  not checked: check.mjs could not run (exit 2: no Chrome found (set CHROME_PATH))
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 2 (rounds used up)

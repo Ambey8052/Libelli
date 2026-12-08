@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#181715" stroke-width="1.3" opacity=".5"/></pattern>
+<pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#181715" opacity=".35"/></pattern>
+</defs>
+<rect width="640" height="560" fill="#dcdcd6"/>
+<g filter="url(#r)" stroke="#181715" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+
+  <rect x="80" y="230" width="230" height="170" rx="8" fill="#181715"/>
+  <path d="M80 230 L300 170 L310 200 L90 262" fill="#f4f4ef"/>
+  <path d="M120 218 l22 30" stroke="#181715" stroke-width="10"/><path d="M168 205 l22 30" stroke="#181715" stroke-width="10"/><path d="M216 192 l22 30" stroke="#181715" stroke-width="10"/><path d="M264 179 l22 30" stroke="#181715" stroke-width="10"/>
+  <text x="195" y="330" font-family="'Segoe Print','Bradley Hand','Comic Sans MS',cursive" font-size="28" fill="#f4f4ef" stroke="none" text-anchor="middle">TAKE 3</text>
+  <rect x="380" y="150" width="170" height="110" rx="14" fill="#f4f4ef"/><circle cx="440" cy="205" r="34" fill="#bfb21a"/><circle cx="440" cy="205" r="14" fill="#181715"/>
+  <path d="M550 180 l50 -22 v94 l-50 -22" fill="#c9c9c1"/>
+  <path d="M465 260 L420 470 M465 260 L465 470 M465 260 L510 470" stroke-width="4"/>
+  <rect x="60" y="440" width="300" height="70" fill="#f4f4ef"/>
+  <rect x="68" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="68" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="97" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="97" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="126" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="126" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="155" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="155" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="184" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="184" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="213" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="213" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="242" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="242" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="271" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="271" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="300" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="300" y="494" width="14" height="10" fill="#181715" stroke="none"/><rect x="329" y="446" width="14" height="10" fill="#181715" stroke="none"/><rect x="329" y="494" width="14" height="10" fill="#181715" stroke="none"/>
+  <polygon points="196,462 196,490 222,476" fill="#bfb21a"/>
+  <path transform="translate(560 90) scale(1)" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z" fill="#bfb21a"/> <path transform="translate(120 130) scale(0.7)" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z" fill="#bfb21a"/>
+
+</g>
+</svg>
